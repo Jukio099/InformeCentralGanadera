@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boletín Subadatos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Iconos (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .card-shadow { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .price-text { font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- 1. HEADER -->
+    <header class="bg-gradient-to-r from-purple-900 via-purple-800 to-green-800 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-md mx-auto px-4 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-extrabold tracking-tight text-green-300">Subadatos</h1>
+                <p class="text-xs text-purple-200 uppercase tracking-wider">Análisis de Precios • Subasta N°54</p>
+            </div>
+            <!-- Logo Subadatos -->
+            <div class="bg-white p-2 rounded-xl shadow-lg">
+                <img src="Subadatoslogo.webp" alt="Subadatos Logo" class="h-10 w-10 object-contain">
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 mt-6">
+
+        <!-- INTRODUCCIÓN AMENA -->
+        <div class="bg-gradient-to-r from-purple-50 to-green-50 border-l-4 border-purple-600 p-4 mb-8 rounded-r-xl">
+            <p class="text-sm text-gray-800 leading-relaxed">
+                ¡Hola! 👋 Aquí tienes el resumen de la última subasta. Los precios del <span class="font-bold text-purple-700">Macho Ceba</span> subieron ligeramente, mientras que la <span class="font-bold text-green-700">Vaca Horra</span> bajó un poco. ¡Revisa los detalles abajo! 👇
+            </p>
+        </div>
+
+        <!-- 2. SECCIÓN DESTACADA (RESUMEN) -->
+        <section class="grid grid-cols-2 gap-4 mb-8">
+            <!-- Tarjeta Macho -->
+            <div class="bg-white p-4 rounded-2xl card-shadow border-b-4 border-purple-600 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-2 opacity-10">
+                    <i class="ph-fill ph-trend-up text-6xl text-purple-600"></i>
+                </div>
+                <div class="relative z-10">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-2xl">🐂</span>
+                        <span class="text-xs font-bold text-gray-500 uppercase">Macho Ceba</span>
+                    </div>
+                    <p class="text-2xl font-black text-gray-900 price-text">$9.035</p>
+                    <span class="inline-block mt-1 text-[10px] font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded-full">
+                        ▲ +1.1%
+                    </span>
+                </div>
+            </div>
+
+            <!-- Tarjeta Hembra -->
+            <div class="bg-white p-4 rounded-2xl card-shadow border-b-4 border-green-600 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-2 opacity-10">
+                    <i class="ph-fill ph-trend-down text-6xl text-green-600"></i>
+                </div>
+                <div class="relative z-10">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-2xl">🐄</span>
+                        <span class="text-xs font-bold text-gray-500 uppercase">Vaca Horra</span>
+                    </div>
+                    <p class="text-2xl font-black text-gray-900 price-text">$7.748</p>
+                    <span class="inline-block mt-1 text-[10px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full">
+                        ▼ -2.0%
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. NAVEGACIÓN (TABS MEJORADOS) -->
+        <nav class="flex gap-2 mb-6 overflow-x-auto pb-2">
+            <button onclick="switchTab('machos')" id="tab-machos" class="flex-1 py-2 px-4 rounded-full text-sm font-bold transition-all duration-200 whitespace-nowrap border border-transparent shadow-sm">
+                🐂 Machos
+            </button>
+            <button onclick="switchTab('hembras')" id="tab-hembras" class="flex-1 py-2 px-4 rounded-full text-sm font-bold transition-all duration-200 whitespace-nowrap border border-transparent">
+                🐄 Hembras
+            </button>
+            <button onclick="switchTab('porcinos')" id="tab-porcinos" class="flex-1 py-2 px-4 rounded-full text-sm font-bold transition-all duration-200 whitespace-nowrap border border-transparent">
+                🐖 Porcinos
+            </button>
+            <button onclick="switchTab('muletos')" id="tab-muletos" class="flex-1 py-2 px-4 rounded-full text-sm font-bold transition-all duration-200 whitespace-nowrap border border-transparent">
+                🐴 Muletos
+            </button>
+        </nav>
+
+        <!-- 4. LISTA DE PRECIOS -->
+        <div id="price-container" class="grid gap-4 fade-in">
+            <!-- Inyectado vía JS -->
+        </div>
+
+        <!-- CONCLUSIÓN DE LA CATEGORÍA -->
+        <div id="conclusion-container" class="mt-6 bg-gradient-to-r from-purple-50 to-green-50 border-l-4 border-purple-600 p-4 rounded-r-xl fade-in">
+            <!-- Inyectado vía JS -->
+        </div>
+
+        <!-- GRÁFICA -->
+        <div class="mt-8 bg-white p-5 rounded-2xl card-shadow">
+            <div class="flex items-center gap-2 mb-4">
+                <i class="ph-fill ph-chart-bar text-xl text-gray-400"></i>
+                <h3 class="text-sm font-bold text-gray-500 uppercase">Volumen (Animales)</h3>
+            </div>
+            <canvas id="trendChart" height="200"></canvas>
+        </div>
+
+    </main>
+
+    <!-- 5. FOOTER -->
+    <footer class="mt-12 bg-white border-t border-gray-100 py-8 px-4 text-center">
+        <div class="max-w-md mx-auto">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-orange-50 rounded-full text-orange-600 mb-4 border border-orange-100">
+                <i class="ph-fill ph-warning-circle"></i>
+                <span class="font-bold text-xs">Tope Efectivo: $20M</span>
+            </div>
+            
+            <p class="text-sm font-semibold text-gray-900">
+                Hecho por <span class="bg-gradient-to-r from-purple-600 to-green-600 bg-clip-text text-transparent font-extrabold">Subadatos</span> 🚀
+            </p>
+            <p class="text-[10px] text-gray-400 mt-1">Tu fuente confiable de precios ganaderos</p>
+        </div>
+    </footer>
+
+    <!-- LÓGICA -->
+    <script>
+        // DATOS (Mismos valores, nueva presentación)
+        const data = {
+            machos: [
+                { title: "Levante 1 Año", emoji: "🐂", avg: "$9.785", range: "$7.500 - $12.821", cant: 184 },
+                { title: "Levante 1½ Año", emoji: "🐂", avg: "$9.212", range: "$7.952 - $13.470", cant: 55 },
+                { title: "Ceba 2 Años", emoji: "🥩", avg: "$9.035", range: "$7.600 - $11.041", cant: 171 },
+                { title: "Toros", emoji: "💪", avg: "$9.003", range: "$7.946 - $9.749", cant: 9 },
+                { title: "Revoltura", emoji: "🔄", avg: "$7.673", range: "$6.475 - $13.366", cant: 35 }
+            ],
+            hembras: [
+                { title: "Levante 1 Año", emoji: "🐄", avg: "$9.785", range: "$6.717 - $19.186", cant: 211 },
+                { title: "Levante 1½ Año", emoji: "🐄", avg: "$8.461", range: "$6.696 - $14.806", cant: 73 },
+                { title: "Vientre", emoji: "🤰", avg: "$7.939", range: "$6.888 - $15.042", cant: 338 },
+                { title: "Vaca Horra", emoji: "📉", avg: "$7.748", range: "$6.762 - $12.571", cant: 47 },
+                { title: "Vacas Paridas", emoji: "🍼", avg: "$8.212", range: "$6.942 - $14.066", cant: 26 }
+            ],
+            porcinos: [
+                { title: "Porcino Cebado", emoji: "🥓", avg: "$6.914", range: "Estimado", cant: null },
+                { title: "Cerda Descarte", emoji: "🐖", avg: "Sin Info", range: "-", cant: null }
+            ],
+            muletos: [
+                { title: "Muleto", emoji: "🐴", avg: "$1.450.000", range: "$900.000 - $2.000.000", cant: 5 }
+            ]
+        };
+
+        // Conclusiones por categoría
+        const conclusions = {
+            machos: "💡 Los machos de levante de 1 año lideran con el mejor precio promedio por kilo ($9.785). El volumen más alto se concentra en animales de ceba de 2 años (171 unidades), ideales para comercialización inmediata.",
+            hembras: "💡 Las hembras de levante de 1 año tienen el precio más alto ($9.785/kg), mientras que las vacas de vientre dominan en volumen (338 unidades). Las vacas paridas mantienen buen precio promedio ($8.212/kg).",
+            porcinos: "💡 El mercado porcino muestra estabilidad con un leve incremento del 0.2% en precios. El cerdo cebado se mantiene alrededor de $6.914/kg.",
+            muletos: "💡 Los muletos presentan alta variabilidad de precios ($900K - $2M) dependiendo de raza, edad y condición. Volumen bajo pero con oportunidades de negocio especializado."
+        };
+
+        const container = document.getElementById('price-container');
+        const conclusionContainer = document.getElementById('conclusion-container');
+        const tabs = {
+            machos: document.getElementById('tab-machos'),
+            hembras: document.getElementById('tab-hembras'),
+            porcinos: document.getElementById('tab-porcinos'),
+            muletos: document.getElementById('tab-muletos')
+        };
+
+        function renderCard(item) {
+            // Tarjeta simplificada: Más aire, texto más grande, menos etiquetas
+            return `
+                <div class="bg-white p-4 rounded-2xl card-shadow flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-gray-50 w-12 h-12 rounded-full flex items-center justify-center text-2xl">
+                            ${item.emoji}
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wide">${item.title}</h3>
+                            <div class="text-xl font-black text-gray-800 price-text">${item.avg}</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        ${item.cant ? `<div class="text-[10px] bg-gray-100 px-2 py-1 rounded-full text-gray-600 font-bold mb-1 text-center">${item.cant} Und.</div>` : ''}
+                        <div class="text-[10px] text-gray-400 font-medium">Rango: <br>${item.range}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function switchTab(category) {
+            // Estilos de Tabs Activo/Inactivo
+            const activeClass = "bg-gradient-to-r from-purple-600 to-green-600 text-white shadow-md transform scale-105";
+            const inactiveClass = "bg-white text-gray-500 hover:bg-purple-50";
+
+            Object.keys(tabs).forEach(key => {
+                const btn = tabs[key];
+                if (key === category) {
+                    btn.className = `flex-1 py-2 px-4 rounded-full text-sm font-bold transition-all duration-200 whitespace-nowrap shadow-sm ${activeClass}`;
+                } else {
+                    btn.className = `flex-1 py-2 px-4 rounded-full text-sm font-bold transition-all duration-200 whitespace-nowrap border border-transparent ${inactiveClass}`;
+                }
+            });
+
+            // Renderizar
+            container.classList.remove('fade-in');
+            void container.offsetWidth;
+            container.classList.add('fade-in');
+            container.innerHTML = data[category].map(renderCard).join('');
+
+            // Renderizar conclusión
+            conclusionContainer.classList.remove('fade-in');
+            void conclusionContainer.offsetWidth;
+            conclusionContainer.classList.add('fade-in');
+            conclusionContainer.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="text-2xl">📊</div>
+                    <p class="text-sm text-gray-700 leading-relaxed">${conclusions[category]}</p>
+                </div>
+            `;
+        }
+
+        // GRÁFICA
+        const ctx = document.getElementById('trendChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Machos', 'Hembras'],
+                datasets: [{
+                    label: 'Animales',
+                    data: [454, 695],
+                    backgroundColor: ['#9333EA', '#16A34A'],
+                    borderRadius: 8,
+                    barThickness: 40
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { display: false, beginAtZero: true },
+                    x: { grid: { display: false }, ticks: { font: { weight: 'bold' } } }
+                },
+                layout: { padding: 10 }
+            }
+        });
+
+        switchTab('machos');
+    </script>
+</body>
+</html>
